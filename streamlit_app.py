@@ -5,8 +5,16 @@ os.environ["TF_CPP_MIN_LOG_LEVEL"] = "2"
 from datetime import datetime
 import pandas as pd
 import streamlit as st
-from database.db_helper import get_db_connection, init_db
-from ml_engine.predictor import SentimentCNNBiLSTMPredictor
+os.makedirs("database", exist_ok=True)
+try:
+    from database.db_helper import get_db_connection, init_db
+except ModuleNotFoundError:
+    from db_helper import get_db_connection, init_db
+
+try:
+    from ml_engine.predictor import SentimentCNNBiLSTMPredictor
+except ModuleNotFoundError:
+    from predictor import SentimentCNNBiLSTMPredictor
 
 st.set_page_config(
     page_title="Analisis Sentimen CNN-BiLSTM",
